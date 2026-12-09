@@ -1,0 +1,16 @@
+{
+  "name": "berrie-fintech-fiap",
+  "version": "1.0.0",
+  "description": "Tela de visão geral da fintech Berrie",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1"
+  }
+}

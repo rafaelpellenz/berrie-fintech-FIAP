@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berrie · Visão geral</title>
+  <meta name="description" content="Berrie — tela de visão geral da fintech: saldo, receitas, despesas, meta de poupança e últimas movimentações.">
+  <meta name="author" content="Rafael Pellenz">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/berrie.css">
+</head>
+<body class="bg-cream font-sans text-ink antialiased">
+
+  <!-- Sprite de ícones -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.2 12 3l9 7.2"/><path d="M5.5 9.3V21h13V9.3"/><path d="M9.8 21v-6h4.4v6"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4.5v15"/><path d="m18.5 13-6.5 6.5L5.5 13"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19.5v-15"/><path d="m5.5 11 6.5-6.5L18.5 11"/>
+    </symbol>
+    <symbol id="i-circle-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/>
+      <circle cx="7.6" cy="7.6" r="1.2" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/>
+    </symbol>
+  </svg>
+
+  <div class="lg:flex">
+    <!-- Menu lateral (desktop) -->
+    <aside class="sidebar sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-cream-line bg-white px-5 py-7 lg:flex">
+      <a href="index.html" class="flex items-center gap-3 px-1">
+        <img src="assets/img/berrie-coin.png" alt="Logo da Berrie: moeda dourada" class="h-11 w-11" width="44" height="44">
+        <span class="text-2xl font-extrabold tracking-display text-berry-600">Berrie</span>
+      </a>
+
+      <p class="mb-2 mt-9 px-3 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-mute">Menu</p>
+
+      <nav aria-label="Menu principal" class="flex flex-col gap-1">
+        <a href="index.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-flame-100 px-3 py-2.5 font-semibold text-flame-600">
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-house"/></svg>
+          Visão geral
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink">
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          Despesas
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink">
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+          Receitas
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink">
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-circle-dot"/></svg>
+          Poupança
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink">
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-tag"/></svg>
+          Categorias
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink">
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-card"/></svg>
+          Ajustar saldo
+        </a>
+      </nav>
+
+      <div class="mt-auto flex items-center gap-3 rounded-2xl bg-berry-200 px-3 py-3">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-berry-600 text-sm font-bold text-white">R</span>
+        <span class="leading-tight">
+          <span class="block text-sm font-bold">Rafael</span>
+          <span class="block text-xs text-ink-soft">Conta pessoal</span>
+        </span>
+      </div>
+    </aside>
+
+    <!-- Menu mobile -->
+    <header class="topo-mobile sticky top-0 z-20 border-b border-cream-line bg-white/95 backdrop-blur lg:hidden">
+      <div class="flex items-center justify-between px-4 py-3">
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="assets/img/berrie-coin.png" alt="Logo da Berrie: moeda dourada" class="h-9 w-9" width="36" height="36">
+          <span class="text-xl font-extrabold tracking-display text-berry-600">Berrie</span>
+        </a>
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-berry-600 text-xs font-bold text-white">R</span>
+      </div>
+
+      <nav aria-label="Menu principal" class="flex gap-2 overflow-x-auto px-4 pb-3">
+        <a href="index.html" aria-current="page" class="flex shrink-0 items-center gap-2 rounded-full bg-flame-100 px-3 py-1.5 text-sm font-semibold text-flame-600">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#i-house"/></svg>
+          Visão geral
+        </a>
+        <a href="#" class="flex shrink-0 items-center gap-2 rounded-full border border-cream-line px-3 py-1.5 text-sm font-medium text-ink-soft">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          Despesas
+        </a>
+        <a href="#" class="flex shrink-0 items-center gap-2 rounded-full border border-cream-line px-3 py-1.5 text-sm font-medium text-ink-soft">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+          Receitas
+        </a>
+        <a href="#" class="flex shrink-0 items-center gap-2 rounded-full border border-cream-line px-3 py-1.5 text-sm font-medium text-ink-soft">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#i-circle-dot"/></svg>
+          Poupança
+        </a>
+        <a href="#" class="flex shrink-0 items-center gap-2 rounded-full border border-cream-line px-3 py-1.5 text-sm font-medium text-ink-soft">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#i-tag"/></svg>
+          Categorias
+        </a>
+        <a href="#" class="flex shrink-0 items-center gap-2 rounded-full border border-cream-line px-3 py-1.5 text-sm font-medium text-ink-soft">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#i-card"/></svg>
+          Ajustar saldo
+        </a>
+      </nav>
+    </header>
+
+    <main class="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-extrabold tracking-display sm:text-4xl">Olá, Rafael</h1>
+          <p class="mt-1 text-ink-soft">Resumo das suas finanças em outubro de 2026</p>
+        </div>
+
+        <button type="button" class="flex items-center gap-2 rounded-xl border border-flame-500 px-4 py-2.5 font-semibold text-flame-600 transition-colors hover:bg-flame-50">
+          <svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#i-calendar"/></svg>
+          Out 2026
+        </button>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-3">
+        <!-- Coluna principal -->
+        <div class="flex flex-col gap-5 xl:col-span-2">
+          <!-- Card de saldo -->
+          <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-flame-600 to-berry-600 p-6 text-white shadow-card sm:p-7">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-10 -top-12 hidden sm:block">
+              <div class="h-56 w-56 rounded-full border border-white/20"></div>
+              <div class="absolute left-10 top-10 h-36 w-36 rounded-full border border-white/20"></div>
+            </div>
+
+            <h2 class="text-sm font-medium text-white/85">Saldo atual</h2>
+            <p class="mt-2 flex items-baseline gap-2">
+              <span class="text-xl font-semibold text-white/90">R$</span>
+              <span class="text-4xl font-extrabold tracking-display sm:text-5xl">8.240,50</span>
+            </p>
+
+            <div class="relative mt-6 flex flex-wrap gap-3">
+              <a href="#" class="flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-flame-600 transition-transform hover:-translate-y-0.5">
+                <svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                Registrar despesa
+              </a>
+              <a href="#" class="flex items-center gap-2 rounded-xl bg-white/20 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/30">
+                <svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+                Registrar receita
+              </a>
+              <a href="#" class="flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/30">
+                <svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#i-circle-dot"/></svg>
+                Guardar
+              </a>
+            </div>
+          </section>
+
+          <!-- Receitas e despesas do mês -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <section class="flex items-center gap-4 rounded-2xl border border-cream-line bg-white p-5 shadow-card">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-ocean-100 text-ocean-600">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </span>
+              <span>
+                <span class="block text-sm text-ink-soft">Receitas no mês</span>
+                <strong class="block text-2xl font-extrabold tracking-display text-ocean-600">R$ 6.800,00</strong>
+              </span>
+            </section>
+
+            <section class="flex items-center gap-4 rounded-2xl border border-cream-line bg-white p-5 shadow-card">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-flame-200 text-crimson-500">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              </span>
+              <span>
+                <span class="block text-sm text-ink-soft">Despesas no mês</span>
+                <strong class="block text-2xl font-extrabold tracking-display text-crimson-500">R$ 3.412,75</strong>
+              </span>
+            </section>
+          </div>
+
+          <!-- Gráfico de barras: receitas x despesas -->
+          <section class="rounded-2xl border border-cream-line bg-white p-5 shadow-card sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold tracking-display">Receitas x despesas</h2>
+                <p class="text-sm text-ink-soft">Últimos 6 meses</p>
+              </div>
+              <ul class="flex items-center gap-4 text-sm text-ink-soft">
+                <li class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-ocean-500"></span>
+                  Receitas
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-flame-500"></span>
+                  Despesas
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 flex h-52 items-end gap-2 border-b border-cream-line pb-0 sm:gap-4">
+              <div class="flex h-full flex-1 items-end justify-center gap-1">
+                <span class="barra w-3 bg-ocean-500 sm:w-5 lg:w-[26px]" style="--altura:63%"></span>
+                <span class="barra w-3 bg-flame-500 sm:w-5 lg:w-[26px]" style="--altura:38%"></span>
+              </div>
+              <div class="flex h-full flex-1 items-end justify-center gap-1">
+                <span class="barra w-3 bg-ocean-500 sm:w-5 lg:w-[26px]" style="--altura:70%"></span>
+                <span class="barra w-3 bg-flame-500 sm:w-5 lg:w-[26px]" style="--altura:48%"></span>
+              </div>
+              <div class="flex h-full flex-1 items-end justify-center gap-1">
+                <span class="barra w-3 bg-ocean-500 sm:w-5 lg:w-[26px]" style="--altura:66%"></span>
+                <span class="barra w-3 bg-flame-500 sm:w-5 lg:w-[26px]" style="--altura:33%"></span>
+              </div>
+              <div class="flex h-full flex-1 items-end justify-center gap-1">
+                <span class="barra w-3 bg-ocean-500 sm:w-5 lg:w-[26px]" style="--altura:76%"></span>
+                <span class="barra w-3 bg-flame-500 sm:w-5 lg:w-[26px]" style="--altura:42%"></span>
+              </div>
+              <div class="flex h-full flex-1 items-end justify-center gap-1">
+                <span class="barra w-3 bg-ocean-500 sm:w-5 lg:w-[26px]" style="--altura:80%"></span>
+                <span class="barra w-3 bg-flame-500 sm:w-5 lg:w-[26px]" style="--altura:36%"></span>
+              </div>
+              <div class="flex h-full flex-1 items-end justify-center gap-1">
+                <span class="barra w-3 bg-ocean-500 sm:w-5 lg:w-[26px]" style="--altura:86%"></span>
+                <span class="barra w-3 bg-flame-500 sm:w-5 lg:w-[26px]" style="--altura:30%"></span>
+              </div>
+            </div>
+
+            <div class="mt-3 flex gap-2 text-center text-sm text-ink-soft sm:gap-4">
+              <span class="flex-1">Mai</span>
+              <span class="flex-1">Jun</span>
+              <span class="flex-1">Jul</span>
+              <span class="flex-1">Ago</span>
+              <span class="flex-1">Set</span>
+              <span class="flex-1">Out</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Coluna lateral direita -->
+        <div class="flex flex-col gap-5">
+          <!-- Meta de poupança -->
+          <section class="rounded-2xl border border-cream-line bg-white p-6 text-center shadow-card">
+            <h2 class="text-left text-lg font-bold tracking-display">Meta de poupança</h2>
+
+            <div class="rosca-area mx-auto mt-5">
+              <div class="rosca" style="--valor:62" role="img" aria-label="62 por cento da meta concluído"></div>
+              <div>
+                <strong class="block text-4xl font-extrabold tracking-display">62%</strong>
+                <span class="block text-sm text-ink-soft">concluído</span>
+              </div>
+            </div>
+
+            <p class="mt-5 font-bold">Reserva de emergência</p>
+            <p class="text-sm text-ink-soft">R$ 12.450 de R$ 20.000</p>
+          </section>
+
+          <!-- Últimas movimentações -->
+          <section class="rounded-2xl border border-cream-line bg-white p-5 shadow-card sm:p-6">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold tracking-display">Últimas movimentações</h2>
+              <a href="#" class="text-sm font-bold text-flame-600 hover:underline">Ver todas</a>
+            </div>
+
+            <ul class="mt-3 divide-y divide-cream-line">
+              <li class="flex items-center gap-3 py-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-flame-200 text-crimson-500">
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold leading-tight">Supermercado Dia</span>
+                  <span class="block text-sm text-ink-soft">Mercado · 13 out</span>
+                </span>
+                <span class="shrink-0 font-bold text-crimson-500">− R$ 286,40</span>
+              </li>
+
+              <li class="flex items-center gap-3 py-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ocean-100 text-ocean-600">
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold leading-tight">Salário outubro</span>
+                  <span class="block text-sm text-ink-soft">Receita · 05 out</span>
+                </span>
+                <span class="shrink-0 font-bold text-ocean-600">+ R$ 6.800,00</span>
+              </li>
+
+              <li class="flex items-center gap-3 py-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-berry-200 text-crimson-500">
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold leading-tight">Aluguel apartamento</span>
+                  <span class="block text-sm text-ink-soft">Moradia · 05 out</span>
+                </span>
+                <span class="shrink-0 font-bold text-crimson-500">− R$ 1.850,00</span>
+              </li>
+
+              <li class="flex items-center gap-3 py-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ocean-100 text-crimson-500">
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold leading-tight">Posto Ipiranga</span>
+                  <span class="block text-sm text-ink-soft">Transporte · 11 out</span>
+                </span>
+                <span class="shrink-0 font-bold text-crimson-500">− R$ 210,00</span>
+              </li>
+
+              <li class="flex items-center gap-3 py-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-leaf-50 text-crimson-500">
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold leading-tight">Farmácia Panvel</span>
+                  <span class="block text-sm text-ink-soft">Saúde · 09 out</span>
+                </span>
+                <span class="shrink-0 font-bold text-crimson-500">− R$ 98,35</span>
+              </li>
+
+              <li class="flex items-center gap-3 pt-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slatey-50 text-crimson-500">
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold leading-tight">Conta de luz</span>
+                  <span class="block text-sm text-ink-soft">Contas · 08 out</span>
+                </span>
+                <span class="shrink-0 font-bold text-crimson-500">− R$ 184,20</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>
